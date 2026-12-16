@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analog eden — Ari Lara</title>
+
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body data-phase="cargando">
+    <script>
+      /*AMBIENCE*/
+    </script>
+    <div id="firstFrame" aria-hidden="true">
+      <div>
+        <img
+          alt=""
+          fetchpriority="high"
+          width="2709"
+          height="1400"
+          src="__POSTER__"
+        />
+        <script>
+          try {
+            const tint = JSON.parse(
+              localStorage.getItem("takentape-jardin26") || "{}",
+            ).color;
+            if (tint === "azul" || tint === "amarillo") {
+              const patch = new Image();
+              patch.className = "pigment";
+              patch.alt = "";
+              patch.src = tint === "azul" ? "__AZUL__" : "__AMARILLO__";
+              document.currentScript.parentNode.appendChild(patch);
+            }
+          } catch {}
+        </script>
+      </div>
+    </div>
+    <aside id="side" hidden>
+      <div>
+        <div id="stName">Detenido</div>
+        <div id="track">Melodía de prueba</div>
+      </div>
+      <div class="acts">
+        <button class="pill" id="btnTrack">Elegir un tema</button>
+        <button
+          class="pill"
+          id="btnSpk"
+          aria-pressed="true"
+          title="Con el parlante chico del grabador, o directo de la cinta"
+        >
+          Parlante
+        </button>
+      </div>
+      <input
+        type="file"
+        id="file"
+        multiple
+        accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac"
+      />
+    </aside>
+    <div id="stage"></div>
+    <div
+      id="deckAnnouncement"
+      role="status"
+      style="
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        pointer-events: none;
+      "
+    ></div>
+    <header>
+      <strong>Analog eden</strong><span id="world">Jardín de sombra</span>
+    </header>
+    <div id="gardenActions">
+      <button id="listen" disabled>
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M4 3.4Q4 1.4 6 2.5L17 9Q18.7 10 17 11L6 17.5Q4 18.6 4 16.6Z"
+          /></svg
+        ><span id="listenLabel">Escuchar</span>
+      </button>
+      <span id="songTitle" aria-live="polite" aria-atomic="true"></span>
+      <button
+        id="btnCinta"
+        aria-label="Cinta"
+        aria-expanded="false"
+        aria-controls="cinta"
+      >
+        <svg
+          width="24"
+          height="20"
+          viewBox="0 0 24 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-linejoin="round"
+          stroke-width="1.65"
+          aria-hidden="true"
+        >
+          <rect x="1.5" y="2" width="21" height="16" rx="2.5" />
+          <rect x="5" y="5.5" width="14" height="6" rx="3" />
+          <circle cx="8" cy="8.5" r="1.1" fill="currentColor" stroke="none" />
+          <circle cx="16" cy="8.5" r="1.1" fill="currentColor" stroke="none" />
+          <path d="m5 18 1.7-3.3h10.6L19 18" />
+        </svg>
+      </button>
+      <div
+        class="sw"
+        id="colors"
+        role="group"
+        aria-label="Color del grabador"
+      ></div>
+    </div>
+    <div id="transport" aria-label="Teclas">
+      <button data-key="0" title="Expulsar" aria-label="Expulsar">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 18 18"
+          fill="currentColor"
+          aria-hidden="true"
+          style="display: block; pointer-events: none"
+        >
+          <path d="M2 10L9 2L16 10Z M2 12H16V15H2Z" />
+        </svg></button
+      ><button data-key="2" title="Rebobinar" aria-label="Rebobinar">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 18 18"
+          fill="currentColor"
+          aria-hidden="true"
+          style="display: block; pointer-events: none"
+        >
+          <path d="M1 9L9 2V16Z M9 9L17 2V16Z" />
+        </svg></button
+      ><button data-key="3" title="Reproducir" aria-label="Reproducir">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 18 18"
+          fill="currentColor"
+          aria-hidden="true"
+          style="display: block; pointer-events: none"
+        >
+          <path d="M4 2L16 9L4 16Z" />
+        </svg></button
+      ><button data-key="4" title="Detener" aria-label="Detener">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 18 18"
+          fill="currentColor"
+          aria-hidden="true"
+          style="display: block; pointer-events: none"
+        >
+          <path d="M3 3H15V15H3Z" />
+        </svg></button
+      ><button data-key="1" title="Avanzar" aria-label="Avanzar">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 18 18"
+          fill="currentColor"
+          aria-hidden="true"
+          style="display: block; pointer-events: none"
+        >
+          <path d="M17 9L9 2V16Z M9 9L1 2V16Z" />
+        </svg></button
+      ><output id="status">Detenido</output>
+    </div>
+    <a id="amLink" hidden target="_blank" rel="noopener"
+      ><small>Adelanto de Apple Music</small><span></span
+    ></a>
+    <div id="load" role="alert"></div>
+    <div id="drop">Soltá el tema para grabarlo en el casete</div>
+    <div hidden inert>
+      <button class="tg" id="btnDoor" aria-pressed="false">Tapa</button>
+
+      <div class="sep"></div>
+      <button
+        class="tg"
+        id="btnSongs"
+        aria-pressed="false"
+        aria-controls="songs"
+      >
+        Temas
+      </button>
+    </div>
+    <section id="cinta" inert aria-label="Estado de la cinta">
+      <div id="tapes" role="radiogroup" aria-label="Estado de la cinta"></div>
+    </section>
+    <section id="escena" hidden aria-label="Escena">
+      <div id="scenes" role="radiogroup" aria-label="Escena"></div>
+      <div class="extra">
+        <button id="brisa">Pausar brisa</button
+        ><button id="btnHandle" aria-pressed="false">Manija</button>
+      </div>
+    </section>
+    <section id="songs" hidden aria-label="Buscar música">
+      <div id="types">
+        <button id="searchMusic" type="button">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 17.5V5l12-2v12.5M9 9l12-2" />
+            <ellipse cx="6" cy="17.5" rx="3" ry="2.5" />
+            <ellipse cx="18" cy="15.5" rx="3" ry="2.5" /></svg
+          >Canción o álbum</button
+        ><button id="openAudio" type="button">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8H3"
+            /></svg
+          >Mis archivos
+        </button>
+      </div>
+      <div id="queryRow">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m16 16 5 5" /></svg
+        ><input
+          id="q"
+          type="search"
+          aria-label="Buscá una canción, artista o álbum"
+          placeholder="Buscá una canción, artista o álbum"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <span id="qHint" aria-hidden="true"></span>
+        <button type="button" id="clearQuery" aria-label="Borrar búsqueda">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="songsNote" role="status"></div>
+      <ul id="list"></ul>
+    </section>
+
+    <script>
+      /*I18N*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
