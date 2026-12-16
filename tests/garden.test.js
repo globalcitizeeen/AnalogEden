@@ -56,3 +56,13 @@ test("reduced motion applies the selected color immediately", () => {
   assert.equal(paint.flow.progress.value, 1);
   assert.equal(material.color.getHexString(), "4f93d6");
 });
+
+test("restoring a page mid-sweep finishes the red paint immediately", () => {
+  const paint = createPaint();
+  const material = { color: new Color(0x4f93d6) };
+  paint.applyPigment({ id: "rojo", hex: "#d2302a" }, material);
+  assert.equal(paint.flow.progress.value, 0);
+  paint.finishPaint();
+  assert.equal(paint.flow.progress.value, 1);
+  assert.ok(paint.flow.edge.value > 1);
+});

@@ -83,7 +83,7 @@ function startGarden() {
     handle: 0,
     eject: 0,
     keys: [0, 0, 0, 0, 0, 0],
-    color: saved.color || "rojo",
+    color: "rojo",
     tape: tapeOf(saved.tape).id,
     scene: "jardin",
   };
@@ -111,7 +111,7 @@ function startGarden() {
 
   // El color sólo depende de la coordenada de barrido. Si cambia la
   // selección, conservar el perfil visible sin esperar al barrido anterior.
-  const { flow, applyPigment, updatePigment } = createPaint();
+  const { flow, applyPigment, updatePigment, finishPaint } = createPaint();
   function setColor(id) {
     const c = COLORS.find((x) => x.id === id) || COLORS[0];
     st.color = c.id;
@@ -131,7 +131,7 @@ function startGarden() {
     try {
       localStorage.setItem(
         "takentape-jardin26",
-        JSON.stringify({ color: st.color, tape: st.tape, scene: st.scene }),
+        JSON.stringify({ tape: st.tape, scene: st.scene }),
       );
     } catch (e) {}
   }
@@ -149,6 +149,13 @@ function startGarden() {
   // El clic sigue disponible para teclado y tecnologías de asistencia.
   // Al soltar sobre el mismo color no se vuelve a iniciar el barrido.
   $("colors").addEventListener("click", selectPigment);
+  // A restored document skips initialization and can retain a partial sweep.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      setColor("rojo");
+      finishPaint();
+    }
+  });
 
   // ---------- etiqueta del casete: se dibuja en un canvas; la ventana queda transparente
   const LAB = document.createElement("canvas");

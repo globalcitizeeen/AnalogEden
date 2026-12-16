@@ -89,8 +89,6 @@ let html = read("index.html");
 for (const [marker, value] of Object.entries({
   "/*STYLES*/": fonts + "\n" + read("ui/styles.css"),
   __POSTER__: uri("garden.webp"),
-  __AZUL__: uri("poster-blue.webp"),
-  __AMARILLO__: uri("poster-yellow.webp"),
   "/*AMBIENCE*/": inline(ambient),
   "/*I18N*/": inline(read("ui/i18n.js")),
   "/*APP*/": inline(startup),

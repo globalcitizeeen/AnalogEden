@@ -22,20 +22,6 @@
           height="1400"
           src="__POSTER__"
         />
-        <script>
-          try {
-            const tint = JSON.parse(
-              localStorage.getItem("takentape-jardin26") || "{}",
-            ).color;
-            if (tint === "azul" || tint === "amarillo") {
-              const patch = new Image();
-              patch.className = "pigment";
-              patch.alt = "";
-              patch.src = tint === "azul" ? "__AZUL__" : "__AMARILLO__";
-              document.currentScript.parentNode.appendChild(patch);
-            }
-          } catch {}
-        </script>
       </div>
     </div>
     <aside id="side" hidden>

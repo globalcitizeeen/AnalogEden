@@ -1563,20 +1563,6 @@ body[data-phase="acercando"] #songs:not([hidden]) {
   height: 100%;
   display: block;
 }
-#firstFrame .pigment {
-  position: absolute;
-  left: 42.044%;
-  top: 40%;
-  width: 15.947%;
-  height: 28.57143%;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
-}
 @media (prefers-reduced-motion: reduce) {
   #firstFrame {
     transition: none;

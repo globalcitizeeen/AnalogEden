@@ -43,5 +43,5 @@ export function createPaint() {
     const t = THREE.MathUtils.clamp((now - flowStart) / 1900, 0, 1);
     paintProgress(0.68 * t + 0.32 * t * t * (3 - 2 * t));
   }
-  return { flow, applyPigment, updatePigment };
+  return { flow, applyPigment, updatePigment, finishPaint: () => paintProgress(1) };
 }
