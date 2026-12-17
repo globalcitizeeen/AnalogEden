@@ -1,17 +1,13 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  color-scheme: only dark;
   --body: #d2302a;
-  --bg: light-dark(#ecebe8, #121212);
+  --bg: #12160b;
+  background-color: var(--bg);
   --ink: light-dark(#1b1918, #f3efe9);
   --soft: light-dark(#5e5853, #b7b0a8);
   --chip: light-dark(#ffffffcc, #1d1b19cc);
   --edge: light-dark(#1b191822, #f3efe922);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -514,14 +510,11 @@ body.dragging #drop {
     animation: none;
   }
 }
-:root,
-:root[data-theme] {
-  color-scheme: dark;
+:root {
   --line: #ffffff42;
   --muted: #d7d5cc;
   --ink: #fffcf3;
   --faint: #babbb6;
-  --bg: #0a0d08;
 }
 #stage {
   background: radial-gradient(ellipse at 40% 32%, #2d361a, #090d06);
@@ -1522,7 +1515,7 @@ body[data-phase="acercando"] #songs:not([hidden]) {
 }
 @media (max-height: 550px) {
   :root {
-    --bottom: 6dvh;
+    --bottom: max(6dvh, calc(env(safe-area-inset-bottom, 0px) + 8px));
     --control-size: 48px;
   }
   #songs:not([hidden]) {
